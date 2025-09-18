@@ -458,7 +458,12 @@ def GetLastSupportedIphoneSimType(os_version):
   for sim_type in supported_sim_types:
     if sim_type.startswith('iPhone'):
       min_os_version = simtype_profile.SimTypeProfile(sim_type).min_os_version
-      if os_version_float >= min_os_version:
+      max_os_version = simtype_profile.SimTypeProfile(sim_type).max_os_version
+
+      if not max_os_version:
+        max_os_version = 65535.255
+
+      if os_version_float >= min_os_version and os_version_float <= max_os_version:
         return sim_type
   raise ios_errors.SimError('Can not find supported iPhone simulator type.')
 
